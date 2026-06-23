@@ -11,3 +11,17 @@ fun Article.toLocal(): LocalArticle{
         date = this.date
     )
 }
+
+fun LocalArticle.toDomain(): Article{
+    return Article(
+        title = this.title,
+        description = this.description,
+        imageURL = this.imageURL,
+        date = this.date,
+        isFavorite = true
+    )
+}
+
+fun List<LocalArticle>.toDomain(): List<Article>{
+    return this.map { it.toDomain() }
+}

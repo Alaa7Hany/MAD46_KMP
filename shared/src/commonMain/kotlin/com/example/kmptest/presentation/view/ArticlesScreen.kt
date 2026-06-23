@@ -37,7 +37,11 @@ fun ArticlesScreen(){
             items(state.articles) { article ->
                 ArticleCard(
                     article,
-                    { viewModel.handleIntent(ArticleIntent.AddToFav(article)) }
+                    onClick = {
+                        if (!article.isFavorite)
+                            viewModel.handleIntent(ArticleIntent.AddToFav(article))
+                        else viewModel.handleIntent(ArticleIntent.RemoveFromFav(article))
+                  },
                 )
             }
         }

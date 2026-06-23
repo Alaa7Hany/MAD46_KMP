@@ -7,4 +7,5 @@ interface ArticlesRepo {
     fun getArticles(): Flow<List<Article>>
     suspend fun addToFav(article: Article)
     suspend fun removeFromFav(article: Article)
+    fun getFavorites(): Flow<List<Article>>
 }

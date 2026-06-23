@@ -67,6 +67,8 @@ kotlin {
             // Room Database
             implementation(libs.room.runtime)
             implementation(libs.sqlite.bundled)
+
+            implementation(compose.materialIconsExtended)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

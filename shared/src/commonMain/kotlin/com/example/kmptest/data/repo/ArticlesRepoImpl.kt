@@ -25,4 +25,10 @@ class ArticlesRepoImpl(
     override suspend fun removeFromFav(article: Article) {
         articleDao.deleteArticle(article.title)
     }
+
+    override fun getFavorites(): Flow<List<Article>> = flow {
+        articleDao.getFavoriteArticles().collect { localArticles ->
+            emit(localArticles.toDomain())
+        }
+    }
 }
