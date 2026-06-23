@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.androidApplication)
+    kotlin("android") // Required for the Android App module to compile Kotlin
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
 }
@@ -11,17 +12,20 @@ kotlin {
         jvmTarget = JvmTarget.JVM_11
     }
 }
+
 dependencies {
-    implementation(projects.shared)
+    implementation(project(":shared")) // Ensures proper linking to the shared KMP module
 
     implementation(libs.androidx.activity.compose)
-
     implementation(libs.compose.uiToolingPreview)
+
     // Coil for Compose (image loading)
     implementation(libs.coil.compose)
+
     // Koin Android and Koin Compose
     implementation("io.insert-koin:koin-android:4.2.2")
     implementation("io.insert-koin:koin-androidx-compose:4.2.2")
+
     // AndroidX ViewModel KTX
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
     debugImplementation(libs.compose.uiTooling)

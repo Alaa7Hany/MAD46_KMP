@@ -1,5 +1,8 @@
 package com.example.kmptest.di
 
+import com.example.kmptest.data.database.ArticleDao
+import com.example.kmptest.data.database.ArticlesDatabase
+import com.example.kmptest.data.database.getDatabaseBuilder
 import com.example.kmptest.data.network.NetworkService
 import com.example.kmptest.data.network.NetworkServiceImpl
 import com.example.kmptest.data.repo.ArticlesRepoImpl
@@ -35,6 +38,14 @@ val dataModules = module {
     }
 
     single<ArticlesRepo> {
-        ArticlesRepoImpl(get ( ))
+        ArticlesRepoImpl(get(), get())
+    }
+
+    single<ArticlesDatabase> {
+        getDatabaseBuilder()
+    }
+
+    single<ArticleDao> {
+        get<ArticlesDatabase>().getArticleDao()
     }
 }

@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.kmptest.presentation.contract.ArticleIntent
 import com.example.kmptest.presentation.viewmodel.ArticlesViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -34,7 +35,10 @@ fun ArticlesScreen(){
         }
         else LazyColumn {
             items(state.articles) { article ->
-                ArticleCard(article)
+                ArticleCard(
+                    article,
+                    { viewModel.handleIntent(ArticleIntent.AddToFav(article)) }
+                )
             }
         }
     }

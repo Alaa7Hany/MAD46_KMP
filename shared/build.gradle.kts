@@ -2,10 +2,16 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidMultiplatformLibrary)
+    id("com.android.library")
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.androidx.room)
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 kotlin {
@@ -19,20 +25,8 @@ kotlin {
         }
     }
 
-    androidLibrary {
-        namespace = "com.example.kmptest.shared"
-        compileSdk = 37
-        minSdk = 24
-
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_11
-        }
-        androidResources {
-            enable = true
-        }
-        withHostTest {
-            isIncludeAndroidResources = true
-        }
+    androidTarget {
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_11) }
     }
 
     sourceSets {
@@ -69,6 +63,10 @@ kotlin {
             // Coil for Images
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
+
+            // Room Database
+            implementation(libs.room.runtime)
+            implementation(libs.sqlite.bundled)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -80,6 +78,19 @@ kotlin {
     }
 }
 
+android {
+    namespace = "com.example.kmptest.shared"
+    compileSdk = 37
+    defaultConfig { minSdk = 24 }
+    compileOptions {
+        sourceCompatibility = org.gradle.api.JavaVersion.VERSION_11
+        targetCompatibility = org.gradle.api.JavaVersion.VERSION_11
+    }
+}
+
+// Apply the Room compiler specifically to each platform target
 dependencies {
-    androidRuntimeClasspath(libs.compose.uiTooling)
+    add("kspAndroid", libs.room.compiler)
+    add("kspIosSimulatorArm64", libs.room.compiler)
+    add("kspIosArm64", libs.room.compiler)
 }
